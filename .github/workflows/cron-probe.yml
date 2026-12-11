@@ -1,11 +1,12 @@
 name: cron-probe
+# 临时探针：验证本账号的 GitHub 定时派发是否正常。验证完即删。
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - name: probe
-        run: echo "cron works at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        run: echo "cron dispatched at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
