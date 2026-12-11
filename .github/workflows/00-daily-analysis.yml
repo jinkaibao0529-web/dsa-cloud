@@ -1,11 +1,12 @@
 name: 每日股票分析
 
 on:
-  # 定时触发 - 每天北京时间 18:00 (UTC 10:00)
-  schedule:
-    - cron: '7 10 * * 1-5'     # 周一到周五，UTC 10:07 = 北京时间 18:07（避开整点，GitHub 整点高负载会丢任务）
-  
-  # 手动触发
+  # 本仓库刻意不用 GitHub 自带 schedule。
+  # 实测本账号 schedule 派发延迟 8~17 小时：应 18:00 跑的任务，实际次日 07:44 / 08:46 / 11:15 才启动，
+  # 于是"晚上该发的日报"变成了"早上突然跳消息"。改为确定性主动触发：
+  #   1) cron-job.org 每工作日 17:55(北京) POST .../dispatches   主触发
+  #   2) 本机 WorkBuddy 定时 18:12                              兜底，仅在当天无任何运行记录时才触发
+  # 临时手跑仍可用下面的 workflow_dispatch（Actions 页面 Run workflow）。
   workflow_dispatch:
     inputs:
       mode:
